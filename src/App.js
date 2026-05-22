@@ -1,25 +1,51 @@
-import logo from './logo.svg';
-import './App.css';
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  useLocation,
+} from "react-router-dom";
+import Navbar from "./components/navbar";
+import HomePage from "./components/HomePage";
+import About from "./components/About";
+import Login from "./components/login";
+import PrivateRoute from "./components/PrivateRoute";
+import HISWGMembers from "./components/HISWGMembers";
+import Hiswgprofile from "./components/hiswgprofile";
+import StaffFormEdit from "./components/staffformedit";
 
-function App() {
+function AppWrapper() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <App />
+    </Router>
   );
 }
 
-export default App;
+function App() {
+  const location = useLocation();
+  const hideNavbar = location.pathname === "/login";
+
+  return (
+    <>
+      {!hideNavbar && <Navbar />}
+      <Routes>
+        {/* Public Route */}
+        <Route path="/login" element={<Login />} />
+
+        {/* Protected Routes */}
+        <Route element={<PrivateRoute />}>
+          <Route path="/home" element={<HomePage />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/hiswgmembers" element={<HISWGMembers />} />
+          <Route path="/hiswgprofile" element={<Hiswgprofile />} />
+          <Route path="/staffformedit" element={<StaffFormEdit />} />
+        </Route>
+
+        {/* Fallback */}
+        <Route path="*" element={<Login />} />
+      </Routes>
+    </>
+  );
+}
+
+export default AppWrapper;
