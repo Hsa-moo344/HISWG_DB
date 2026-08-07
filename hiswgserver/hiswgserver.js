@@ -7,7 +7,7 @@ const pool = mysql.createPool({
   connectionLimit: 10,
   host: "localhost",
   user: "hiswg",
-  password: "123456789", // change if necessary
+  password: "", // change if necessary
   database: "hiswg_db",
 });
 
